@@ -152,7 +152,7 @@ namespace JeuDeShadi
         /// </summary>
         void InitialiserPlateau()
         {
-            plateauDeJeu = new int[TailleGrille, TailleGrille];
+            
 
             // Initialisation des cases du plateau à 0.
             for (int i = 0; i < TailleGrille; i++)                      // Compteur parcourant les colonnes.
@@ -445,10 +445,87 @@ namespace JeuDeShadi
         /// </summary>
         int EvaluerPosition(int[,] positionDuJeu)
         {
-            // TODO ÉLÈVE - PISTE NOIRE : calculer et retourner le score de la position.
-            return 0;
+            int evaluation = 0;                                          // Variable permettant d'évaluer la position.
+            // Compteur de pions de chaque couleur, ajoute 3 pour chaque pion noir et enlève 3 pour chaque pion blanc.
+            // Boucle de toutes les cases du plateau.
+            for (int i = 0; i < TailleGrille; i++)
+            {
+                for (int j = 0; j < TailleGrille; j++)
+                {
+                    if (plateauDeJeu[i, j] == NOIR)
+                    {
+                        evaluation +=3;
+                    }
+                    else if (plateauDeJeu[i, j] == BLANC)
+                    {
+                        evaluation -=3;
+                    }
+                }
+            }
+            // Compte le nombre de jeton sur les bord du plateau, ajoute +1 ou -1 en fonction de la couleur
+            // Les pions en bord de plateau ne peuvent pas être capturer et empêche l'adversaire d'avancer sans être proteger.
+            // Boucle de toutes les cases du plateau.
+            for (int i = 0; i < TailleGrille; i++)
+            {
+                for (int j = 0; j < TailleGrille; j++)
+                {
+                    if (plateauDeJeu[0, j] == NOIR || plateauDeJeu[9, j] == NOIR)
+                    {
+                        evaluation +=1;
+                    }
+                    else if (plateauDeJeu[0, j] == BLANC || plateauDeJeu[9, j] == BLANC)
+                    {
+                        evaluation -=1;
+                    }
+                }    
+            }
+            // Evaluation de l'avancement des pions dans le plateau, plus ils sont avancé plus ils gagnes des point.
+            // Boucle de toutes les cases du plateau.
+            for (int i = 0; i < TailleGrille; i++)
+            {
+                for (int j = 0; j < TailleGrille; j++)
+                {
+                    // Pour les noirs.
+                    if (plateauDeJeu[i, j] == NOIR)
+                    {
+                        // Des ligne 4 à 5.
+                        if (j>=4 && j<6)
+                        {
+                            evaluation += 1;
+                        }
+                        // Des ligne 6 à 7.
+                        else if (j >= 6 && j < 8)
+                        {
+                            evaluation += 2;
+                        }
+                        // Des ligne 8 à 10.
+                        else if (j >= 8)
+                        {
+                            evaluation +=4;
+                        }
+                    }
+                    if (plateauDeJeu[i, j] == BLANC)
+                    {
+                        // Des ligne 6 à 7.
+                        if (j >= 6 && j < 8)
+                        {
+                            evaluation -= 1;
+                        }
+                        // Des ligne 4 à 5.
+                        else if (j >= 4 && j < 6)
+                        {
+                            evaluation -= 2;
+                        }
+                        // Des ligne 0 à 3
+                        else if (j < 4)
+                        {
+                            evaluation -=4;
+                        }
+                    }
+                }
+            }
+            return evaluation;
         }
-
         // =====================================================================
         // FIN DE LA ZONE ÉLÈVE PRINCIPALE
 
