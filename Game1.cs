@@ -320,7 +320,7 @@ namespace JeuDeShadi
                     AjouterPrise(x, y, x + 2, y + (2 * direction));
                 }
                 // Si ce n'est pas un adversaire, il vérifie si la case est vide.
-                if (plateauDeJeu[x + 1, y + direction] == VIDE)
+                else if (plateauDeJeu[x + 1, y + direction] == VIDE)
                 {
                     // Si elle est vide, il ajoute la case comme un déplacement.
                     AjouterDeplacement(x, y, x + 1, y + direction);
@@ -445,90 +445,46 @@ namespace JeuDeShadi
         /// </summary>
         int EvaluerPosition(int[,] positionDuJeu)
         {
-            int evaluation = 0;                                          // Variable permettant d'évaluer la position.
-            // Compteur de pions de chaque couleur, ajoute 3 pour chaque pion noir et enlève 3 pour chaque pion blanc.
-            // Boucle de toutes les cases du plateau.
-            for (int i = 0; i < TailleGrille; i++)
+            int score = 0;                                                          // Variable int qui évalue de la position.
+
+            // Boucle pour chaque case de la grille.
+            for (int x = 0; x < TailleGrille; x++)
             {
-                for (int j = 0; j < TailleGrille; j++)
+                for (int y = 0; y < TailleGrille; y++)
                 {
-                    if (plateauDeJeu[i, j] == NOIR)
+                    int pion = positionDuJeu[x, y];                                 // Variable stockant la couleur du pion.
+
+                    if (pion == NOIR)
                     {
-                        evaluation +=3;
+                        // Valeur matérielle d'un pion noir.
+                        score += 100;
+
+                        // Avancement vers la ligne de victoire (TailleGrille - 1).
+                        score += y * y * 2;
                     }
-                    else if (plateauDeJeu[i, j] == BLANC)
+                    else if (pion == BLANC)
                     {
-                        evaluation -=3;
+                        // Pénalité pour chaque pion blanc adverse.
+                        score -= 100;
+
+                        // Avancement des Blancs vers la ligne 0 (plus y est petit, plus c'est dangereux).
+                        score -= (TailleGrille - 1 - y) * (TailleGrille - 1 - y) * 2;
                     }
                 }
             }
-            // Compte le nombre de jeton sur les bord du plateau, ajoute +1 ou -1 en fonction de la couleur
-            // Les pions en bord de plateau ne peuvent pas être capturer et empêche l'adversaire d'avancer sans être proteger.
-            // Boucle de toutes les cases du plateau.
-            for (int i = 0; i < TailleGrille; i++)
-            {
-                for (int j = 0; j < TailleGrille; j++)
-                {
-                    if (plateauDeJeu[0, j] == NOIR || plateauDeJeu[9, j] == NOIR)
-                    {
-                        evaluation +=1;
-                    }
-                    else if (plateauDeJeu[0, j] == BLANC || plateauDeJeu[9, j] == BLANC)
-                    {
-                        evaluation -=1;
-                    }
-                }    
-            }
-            // Evaluation de l'avancement des pions dans le plateau, plus ils sont avancé plus ils gagnes des point.
-            // Boucle de toutes les cases du plateau.
-            for (int i = 0; i < TailleGrille; i++)
-            {
-                for (int j = 0; j < TailleGrille; j++)
-                {
-                    // Pour les noirs.
-                    if (plateauDeJeu[i, j] == NOIR)
-                    {
-                        // Des ligne 4 à 5.
-                        if (j>=4 && j<6)
-                        {
-                            evaluation += 1;
-                        }
-                        // Des ligne 6 à 7.
-                        else if (j >= 6 && j < 8)
-                        {
-                            evaluation += 2;
-                        }
-                        // Des ligne 8 à 10.
-                        else if (j >= 8)
-                        {
-                            evaluation +=4;
-                        }
-                    }
-                    if (plateauDeJeu[i, j] == BLANC)
-                    {
-                        // Des ligne 6 à 7.
-                        if (j >= 6 && j < 8)
-                        {
-                            evaluation -= 1;
-                        }
-                        // Des ligne 4 à 5.
-                        else if (j >= 4 && j < 6)
-                        {
-                            evaluation -= 2;
-                        }
-                        // Des ligne 0 à 3
-                        else if (j < 4)
-                        {
-                            evaluation -=4;
-                        }
-                    }
-                }
-            }
-            return evaluation;
+
+            // Mobilité.
+            score += CompterCoupsPossibles(positionDuJeu, NOIR) * 2;
+            score -= CompterCoupsPossibles(positionDuJeu, BLANC) * 2;
+
+            // Menace de prise.
+            score += CompterPrisesPossibles(positionDuJeu, NOIR) * 5;
+            score -= CompterPrisesPossibles(positionDuJeu, BLANC) * 5;
+
+            return score;
         }
         // =====================================================================
         // FIN DE LA ZONE ÉLÈVE PRINCIPALE
-
         // =====================================================================
 
 

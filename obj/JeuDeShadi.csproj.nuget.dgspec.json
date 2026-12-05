@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\pv02njo\\OneDrive - Education Vaud\\Bureau\\Projet\\P_Prog\\JeuDeShadi_PisteNoire\\JeuDeShadi.csproj": {}
+    "C:\\Users\\pv02njo\\Desktop\\jeu-du-shadi-piste-noire\\JeuDeShadi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\pv02njo\\OneDrive - Education Vaud\\Bureau\\Projet\\P_Prog\\JeuDeShadi_PisteNoire\\JeuDeShadi.csproj": {
+    "C:\\Users\\pv02njo\\Desktop\\jeu-du-shadi-piste-noire\\JeuDeShadi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\pv02njo\\OneDrive - Education Vaud\\Bureau\\Projet\\P_Prog\\JeuDeShadi_PisteNoire\\JeuDeShadi.csproj",
+        "projectUniqueName": "C:\\Users\\pv02njo\\Desktop\\jeu-du-shadi-piste-noire\\JeuDeShadi.csproj",
         "projectName": "JeuDeShadi",
-        "projectPath": "C:\\Users\\pv02njo\\OneDrive - Education Vaud\\Bureau\\Projet\\P_Prog\\JeuDeShadi_PisteNoire\\JeuDeShadi.csproj",
+        "projectPath": "C:\\Users\\pv02njo\\Desktop\\jeu-du-shadi-piste-noire\\JeuDeShadi.csproj",
         "packagesPath": "C:\\Users\\pv02njo\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\pv02njo\\OneDrive - Education Vaud\\Bureau\\Projet\\P_Prog\\JeuDeShadi_PisteNoire\\obj\\",
+        "outputPath": "C:\\Users\\pv02njo\\Desktop\\jeu-du-shadi-piste-noire\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
